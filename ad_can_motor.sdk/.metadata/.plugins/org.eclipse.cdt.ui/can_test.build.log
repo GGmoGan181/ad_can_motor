@@ -1,0 +1,83 @@
+13:49:08 **** Build of configuration Debug for project can_test ****
+make pre-build main-build 
+a9-linaro-pre-build-step
+' '
+'Building file: ../src/helloworld.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/helloworld.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -I../../can_test_bsp/ps7_cortexa9_0/include -MMD -MP -MF"src/helloworld.d" -MT"src/helloworld.o" -o "src/helloworld.o" "../src/helloworld.c"
+../src/helloworld.c: In function 'init_can':
+../src/helloworld.c:52:14: error: too few arguments to function 'XCanPs_SetBitTiming'
+     Status = XCanPs_SetBitTiming(&CanInst, 6, 1);
+              ^~~~~~~~~~~~~~~~~~~
+In file included from ../src/helloworld.c:4:
+../../can_test_bsp/ps7_cortexa9_0/include/xcanps.h:540:5: note: declared here
+ s32 XCanPs_SetBitTiming(XCanPs *InstancePtr, u8 SyncJumpWidth,
+     ^~~~~~~~~~~~~~~~~~~
+../src/helloworld.c:58:12: error: void value not ignored as it ought to be
+     Status = XCanPs_EnterMode(&CanInst, XCANPS_MODE_NORMAL);
+            ^
+../src/helloworld.c: In function 'send_can_frame':
+../src/helloworld.c:68:5: error: unknown type name 'XCanPs_Frame'; did you mean 'CanFrame'?
+     XCanPs_Frame can_frame;
+     ^~~~~~~~~~~~
+     CanFrame
+../src/helloworld.c:71:14: error: request for member 'Identifier' in something not a structure or union
+     can_frame.Identifier = id;
+              ^
+../src/helloworld.c:72:14: error: request for member 'DataLength' in something not a structure or union
+     can_frame.DataLength = 8;
+              ^
+../src/helloworld.c:73:14: error: request for member 'RemoteTransmitRequest' in something not a structure or union
+     can_frame.RemoteTransmitRequest = 0;
+              ^
+../src/helloworld.c:74:14: error: request for member 'FrameFormat' in something not a structure or union
+     can_frame.FrameFormat = XCANPS_FORMAT_STANDARD;
+              ^
+../src/helloworld.c:74:29: error: 'XCANPS_FORMAT_STANDARD' undeclared (first use in this function); did you mean 'XCANPS_SRR_SRST_MASK'?
+     can_frame.FrameFormat = XCANPS_FORMAT_STANDARD;
+                             ^~~~~~~~~~~~~~~~~~~~~~
+                             XCANPS_SRR_SRST_MASK
+../src/helloworld.c:74:29: note: each undeclared identifier is reported only once for each function it appears in
+../src/helloworld.c:77:18: error: request for member 'Data' in something not a structure or union
+         can_frame.Data[i] = frame->data[i];
+                  ^
+../src/helloworld.c:80:36: warning: passing argument 2 of 'XCanPs_Send' from incompatible pointer type [-Wincompatible-pointer-types]
+     Status = XCanPs_Send(&CanInst, &can_frame);
+                                    ^~~~~~~~~~
+In file included from ../src/helloworld.c:4:
+../../can_test_bsp/ps7_cortexa9_0/include/xcanps.h:527:43: note: expected 'u32 *' {aka 'long unsigned int *'} but argument is of type 'int *'
+ s32 XCanPs_Send(XCanPs *InstancePtr, u32 *FramePtr);
+                                      ~~~~~^~~~~~~~
+../src/helloworld.c: In function 'receive_can_frame_timeout':
+../src/helloworld.c:91:5: error: unknown type name 'XCanPs_Frame'; did you mean 'CanFrame'?
+     XCanPs_Frame can_frame;
+     ^~~~~~~~~~~~
+     CanFrame
+../src/helloworld.c:96:13: warning: implicit declaration of function 'XCanPs_IsRxData'; did you mean 'XCanPs_IsRxEmpty'? [-Wimplicit-function-declaration]
+         if (XCanPs_IsRxData(&CanInst)) {
+             ^~~~~~~~~~~~~~~
+             XCanPs_IsRxEmpty
+../src/helloworld.c:97:44: warning: passing argument 2 of 'XCanPs_Recv' from incompatible pointer type [-Wincompatible-pointer-types]
+             Status = XCanPs_Recv(&CanInst, &can_frame);
+                                            ^~~~~~~~~~
+In file included from ../src/helloworld.c:4:
+../../can_test_bsp/ps7_cortexa9_0/include/xcanps.h:528:43: note: expected 'u32 *' {aka 'long unsigned int *'} but argument is of type 'int *'
+ s32 XCanPs_Recv(XCanPs *InstancePtr, u32 *FramePtr);
+                                      ~~~~~^~~~~~~~
+../src/helloworld.c:102:28: error: request for member 'Identifier' in something not a structure or union
+             *id = can_frame.Identifier;
+                            ^
+../src/helloworld.c:104:43: error: request for member 'Data' in something not a structure or union
+                 frame->data[i] = can_frame.Data[i];
+                                           ^
+../src/helloworld.c: In function 'display_motor_status':
+../src/helloworld.c:283:45: warning: format '%d' expects argument of type 'int', but argument 4 has type 'int32_t' {aka 'long int'} [-Wformat=]
+     printf("[%03d] 电机ID: 0x%02X, 位置: %+6d°, 速度: %+6.2frad/s, 电流: %+5.2fA\r\n",
+                                          ~~~^
+                                          %+6ld
+            sequence, status->motor_id, status->position, status->speed, status->current);
+                                        ~~~~~~~~~~~~~~~~
+make: *** [src/subdir.mk:26: src/helloworld.o] Error 1
+
+13:49:08 Build Finished (took 487ms)
+

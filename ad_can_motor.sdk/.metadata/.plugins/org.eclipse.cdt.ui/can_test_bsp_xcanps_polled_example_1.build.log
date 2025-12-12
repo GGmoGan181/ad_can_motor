@@ -1,0 +1,80 @@
+13:49:09 **** Build of configuration Debug for project can_test_bsp_xcanps_polled_example_1 ****
+make pre-build main-build 
+a9-linaro-pre-build-step
+' '
+'Building file: ../src/xcanps_polled_example.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/xcanps_polled_example.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -I../../can_test_bsp/ps7_cortexa9_0/include -MMD -MP -MF"src/xcanps_polled_example.d" -MT"src/xcanps_polled_example.o" -o "src/xcanps_polled_example.o" "../src/xcanps_polled_example.c"
+../src/xcanps_polled_example.c: In function 'main':
+../src/xcanps_polled_example.c:119:43: warning: passing argument 3 of 'SendStandardFrame' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  SendStandardFrame(&Can0,MOTOR_CONTROL_ID,MOTOR_SET_ZERO_CMD);
+                                           ^~~~~~~~~~~~~~~~~~
+../src/xcanps_polled_example.c:61:69: note: expected 'u8 *' {aka 'unsigned char *'} but argument is of type 'const u8 *' {aka 'const unsigned char *'}
+ static int SendStandardFrame(XCanPs *InstancePtr, u32 motor_id, u8* data);  // 添加 static
+                                                                 ~~~~^~~~
+../src/xcanps_polled_example.c:130:57: warning: passing argument 3 of 'SendStandardFrame' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+       Status = SendStandardFrame(&Can0,MOTOR_CONTROL_ID,MOTOR_START_CMD);
+                                                         ^~~~~~~~~~~~~~~
+../src/xcanps_polled_example.c:61:69: note: expected 'u8 *' {aka 'unsigned char *'} but argument is of type 'const u8 *' {aka 'const unsigned char *'}
+ static int SendStandardFrame(XCanPs *InstancePtr, u32 motor_id, u8* data);  // 添加 static
+                                                                 ~~~~^~~~
+../src/xcanps_polled_example.c: In function 'MotorControlTest':
+../src/xcanps_polled_example.c:219:12: warning: assignment to 'u64' {aka 'long long unsigned int'} from 'const u8 *' {aka 'const unsigned char *'} makes integer from pointer without a cast [-Wint-conversion]
+  motor_cmd = MOTOR_VELOCITY_CTRL_CMD;
+            ^
+../src/xcanps_polled_example.c:220:57: warning: passing argument 3 of 'SendStandardFrame' makes pointer from integer without a cast [-Wint-conversion]
+  Status = SendStandardFrame(CanInstPtr,MOTOR_CONTROL_ID,motor_cmd);
+                                                         ^~~~~~~~~
+../src/xcanps_polled_example.c:61:69: note: expected 'u8 *' {aka 'unsigned char *'} but argument is of type 'u64' {aka 'long long unsigned int'}
+ static int SendStandardFrame(XCanPs *InstancePtr, u32 motor_id, u8* data);  // 添加 static
+                                                                 ~~~~^~~~
+../src/xcanps_polled_example.c:232:67: warning: passing argument 3 of 'SendExtendedFrame' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  Status = SendExtendedFrame(CanInstPtr,MOTOR_CONTROL_EXTENDED_ID, INCREMENTAL_MODE_CMD);
+                                                                   ^~~~~~~~~~~~~~~~~~~~
+../src/xcanps_polled_example.c:62:69: note: expected 'u8 *' {aka 'unsigned char *'} but argument is of type 'const u8 *' {aka 'const unsigned char *'}
+ static int SendExtendedFrame(XCanPs *InstancePtr, u32 motor_id, u8* data);  // 添加 static
+                                                                 ~~~~^~~~
+../src/xcanps_polled_example.c:245:12: warning: assignment to 'u64' {aka 'long long unsigned int'} from 'uint8_t *' {aka 'unsigned char *'} makes integer from pointer without a cast [-Wint-conversion]
+  speed_cmd =g_transmit_message;
+            ^
+../src/xcanps_polled_example.c:246:57: warning: passing argument 3 of 'SendStandardFrame' makes pointer from integer without a cast [-Wint-conversion]
+  Status = SendStandardFrame(CanInstPtr,MOTOR_CONTROL_ID,speed_cmd);
+                                                         ^~~~~~~~~
+../src/xcanps_polled_example.c:61:69: note: expected 'u8 *' {aka 'unsigned char *'} but argument is of type 'u64' {aka 'long long unsigned int'}
+ static int SendStandardFrame(XCanPs *InstancePtr, u32 motor_id, u8* data);  // 添加 static
+                                                                 ~~~~^~~~
+../src/xcanps_polled_example.c:260:57: warning: passing argument 3 of 'SendStandardFrame' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  Status = SendStandardFrame(CanInstPtr,MOTOR_CONTROL_ID,MOTOR_START_CMD);
+                                                         ^~~~~~~~~~~~~~~
+../src/xcanps_polled_example.c:61:69: note: expected 'u8 *' {aka 'unsigned char *'} but argument is of type 'const u8 *' {aka 'const unsigned char *'}
+ static int SendStandardFrame(XCanPs *InstancePtr, u32 motor_id, u8* data);  // 添加 static
+                                                                 ~~~~^~~~
+At top level:
+../src/xcanps_polled_example.c:56:17: warning: 'NORMAL_MODE_CMD' defined but not used [-Wunused-const-variable=]
+ static const u8 NORMAL_MODE_CMD[8] = {0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+                 ^~~~~~~~~~~~~~~
+../src/xcanps_polled_example.c:50:17: warning: 'MOTOR_POSITION_CTRL_CMD' defined but not used [-Wunused-const-variable=]
+ static const u8 MOTOR_POSITION_CTRL_CMD[8] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFB};
+                 ^~~~~~~~~~~~~~~~~~~~~~~
+../src/xcanps_polled_example.c:48:17: warning: 'MOTOR_TORQUE_CTRL_CMD' defined but not used [-Wunused-const-variable=]
+ static const u8 MOTOR_TORQUE_CTRL_CMD[8] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xF9};
+                 ^~~~~~~~~~~~~~~~~~~~~
+../src/xcanps_polled_example.c:47:17: warning: 'MOTOR_STOP_CMD' defined but not used [-Wunused-const-variable=]
+ static const u8 MOTOR_STOP_CMD[8] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFD};
+                 ^~~~~~~~~~~~~~
+'Finished building: ../src/xcanps_polled_example.c'
+' '
+'Building target: can_test_bsp_xcanps_polled_example_1.elf'
+'Invoking: ARM v7 gcc linker'
+arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=none -specs=Xilinx.spec -Wl,-T -Wl,../src/lscript.ld -L../../can_test_bsp/ps7_cortexa9_0/lib -o "can_test_bsp_xcanps_polled_example_1.elf"  ./src/xcanps_polled_example.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+'Finished building target: can_test_bsp_xcanps_polled_example_1.elf'
+' '
+'Invoking: ARM v7 Print Size'
+arm-none-eabi-size can_test_bsp_xcanps_polled_example_1.elf  |tee "can_test_bsp_xcanps_polled_example_1.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+  40084	   1576	  23496	  65156	   fe84	can_test_bsp_xcanps_polled_example_1.elf
+'Finished building: can_test_bsp_xcanps_polled_example_1.elf.size'
+' '
+
+13:49:10 Build Finished (took 1s.118ms)
+

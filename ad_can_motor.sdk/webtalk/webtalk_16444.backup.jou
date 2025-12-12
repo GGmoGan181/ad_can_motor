@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Webtalk v2019.1 (64-bit)
+# SW Build 2552052 on Fri May 24 14:49:42 MDT 2019
+# 
+# Start of session at: Sun Nov  9 15:35:00 2025
+# Process ID: 16444
+# Current directory: D:/FPGA_project/ps_can_test/ps_can_motor/ps_can.sdk/webtalk
+# Command line: wbtcv.exe -mode batch -source sdk_webtalk.tcl
+# Log file: D:/FPGA_project/ps_can_test/ps_can_motor/ps_can.sdk/webtalk/webtalk.log
+# Journal file: D:/FPGA_project/ps_can_test/ps_can_motor/ps_can.sdk/webtalk\webtalk.jou
+#-----------------------------------------------------------
+source sdk_webtalk.tcl
